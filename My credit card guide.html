@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My credit card guide</title>
+<meta name="claude:search" content="A comparison of eight Indian credit cards: reward rate for each spend category and merchant, caps, fees, lounge access, forex markup, UPI, exclusions and extra charges. Pick a category to see the best card and the backup, or filter the shaded rate table by card and category. White page with deep teal. Also known as a credit card rewards matrix or cashback chart.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9efef);--mut:light-dark(#565e64,#a3b0b2);--line:light-dark(#d5d9da,#2b383b);--teal:light-dark(#0b5d63,#0f6a71);--soft:light-dark(#eef4f4,#142124);--hit:light-dark(#0b5d63,#7fd0d3);--hitink:light-dark(#fff,#0b1719);--warn:light-dark(#a3341b,#ff9d85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3vw,34px)}
+p{max-width:68ch;margin:0 0 14px}.mut{color:var(--mut);font-size:14px}
+button,select,input{font:inherit;color:inherit}:focus-visible{outline:3px solid #e2a33b;outline-offset:2px}
+a{color:var(--hit)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--teal);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero p{color:#d9ecec}.pick{background:#fff;color:#14161a;border-radius:10px;padding:clamp(18px,2.4vw,30px)}
+.pick label{font-weight:600;font-size:14px}.pick select{display:block;width:100%;min-height:48px;font-size:17px;margin:6px 0 20px;padding:0 12px;border:1px solid #9aa9aa;border-radius:6px;background:#fff;color:#14161a}
+.ans{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid #d5d9da;padding-bottom:14px}
+.ans b{font:400 clamp(26px,3vw,36px)/1.1 "Libre Caslon Text",Georgia,serif}.ans span{font-size:clamp(26px,3vw,36px);font-weight:700;color:#0b5d63;white-space:nowrap}
+.pick .why{font-size:15px;margin:12px 0 0;color:#14161a}.pick .why+.why{color:#4d565b}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="in"><div>
+<h1>HSBC Live+ first, SBI Cashback when it runs out</h1>
+<p>HSBC Live+ pays 10% on dining, food delivery, groceries, most shopping and utility bills, but stops at ₹1,200 a month. That is ₹12,000 of spending. After that, SBI Cashback's 5% covers most online spending.</p>
+<p>Rates checked on the banks' websites on 22 December 2026.</p></div>
+<div class="pick"><label for="cat">What are you paying for?</label><select id="cat"></select><div id="ans" aria-live="polite"></div></div>
+</div></header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
+.tools input{min-height:44px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);flex:1 1 200px;max-width:300px}
+.chip{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.scroll{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:112px}
+thead th{font-size:14px;line-height:1.25;vertical-align:bottom;background:var(--soft)}
+thead small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:150px;max-width:190px}thead th:first-child{background:var(--soft)}
+.g th{background:var(--bg);font:400 20px/1.2 "Libre Caslon Text",Georgia,serif;padding-top:24px}
+.rate td{text-align:center;vertical-align:middle;padding:7px 6px}.rate td b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.rate td small{display:block;font-size:13px;line-height:1.25;opacity:.85}
+.rate thead th:not(:first-child){text-align:center}
+.top{background:var(--hit)!important;color:var(--hitink)}.zero{color:var(--mut)}
+.row{all:unset;cursor:pointer;font-weight:600;display:block;min-height:30px}.row:focus-visible{outline:3px solid #e2a33b}.row::after{content:" +";color:var(--hit)}.row[aria-expanded=true]::after{content:" −"}
+.note td{text-align:left!important;background:var(--soft);padding:14px}.note p{margin:0 0 6px;position:sticky;left:14px;max-width:min(68ch,calc(100vw - 70px))}
+@media(max-width:600px){th:first-child{min-width:112px;max-width:112px}th,td{min-width:98px}}
+</style>
+<main><section class="band"><div class="in"><h2>What each card earns</h2>
+<p>Solid teal marks the best rate in each row. Points cards show the rupee value first, then the points. Tap a row name for caps, conditions and offers.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search, e.g. Blinkit" aria-label="Search categories"><span id="groups" class="tools" style="margin:0"></span></div>
+<div class="mut">Show or hide cards</div><div class="tools" id="cards" style="margin-top:6px"></div>
+<div class="scroll" tabindex="0" aria-label="Reward rates"><table class="rate" id="rates"></table></div>
+<p class="mut" style="margin-top:14px">Banks decide the category from the merchant's code, so a shop can earn a different rate than you expect. NPS is left out because none of the bank pages I read give a rate for it.</p>
+</div></section>
+
+<style>
+.caps{background:var(--soft)}.cap{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.bar{height:26px;background:var(--hit);border-radius:0 4px 4px 0;min-width:4px}.cap div:last-child{grid-column:2;font-size:15px}
+@media(max-width:600px){.cap{grid-template-columns:minmax(0,1fr)}.cap div:last-child{grid-column:1}}
+</style>
+<section class="band caps"><div class="in"><h2>How much you can spend before the top rate stops</h2><div id="capbars"></div>
+<p style="margin-top:16px">Amazon Pay ICICI and IDFC FIRST Select have no monthly reward cap in rupees, though IDFC stops earning past your credit limit in a billing cycle. ICICI Coral stops earning after ₹40,000 of utility, ₹40,000 of insurance, ₹20,000 of grocery or ₹10,000 of transport spending in a cycle.</p></div></section>
+
+<section class="band"><div class="in"><h2>Fees, lounges, forex and UPI</h2><p class="mut">Fees are before 18% GST.</p><div class="scroll" tabindex="0" aria-label="Fees and benefits"><table id="fees"></table></div></div></section>
+
+<style>.offers{background:var(--teal);color:#fff}.offers ul{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}.offers li{break-inside:avoid;padding:12px 0;border-bottom:1px solid #ffffff44}.offers b{display:block}@media(max-width:760px){.offers ul{columns:1}}</style>
+<section class="band offers"><div class="in"><h2>Monthly offers worth using first</h2><ul>
+<li><b>Zomato: Axis Neo</b>₹120 off, twice a month, on orders of ₹499 or more. Code AXISNEO. Not valid if you pay by UPI with a RuPay Neo.</li>
+<li><b>Blinkit: Axis Neo</b>10% off up to ₹250, once a month, on ₹750 or more.</li>
+<li><b>Hotels on Cleartrip: Axis Neo</b>18% off up to ₹4,000, once a month. Code CTAXISNEO.</li>
+<li><b>Flights on Cleartrip: Axis Neo</b>7% off up to ₹2,000, once a month. Code CTAXISNEO.</li>
+<li><b>Recharge, broadband or DTH on Paytm: Axis Neo</b>5% off up to ₹150, once a month, on ₹299 or more. Code AXISNEO.</li>
+<li><b>Movies: BOB Eterna</b>Buy one, get one on District, up to ₹250 a month.</li>
+<li><b>Movies: HSBC Live+</b>Buy one, get one on District and BookMyShow. Check the offer terms for limits.</li>
+<li><b>Movies: IDFC FIRST Select</b>Buy one, get one each month, if you spent ₹20,000 the month before.</li>
+<li><b>Movies: ICICI Coral</b>25% off up to ₹100 on BookMyShow, twice a month, if you spent ₹25,000 the quarter before.</li>
+<li><b>₹1 lakh in a calendar quarter: HDFC Millennia</b>A ₹1,000 voucher or one lounge visit, your choice.</li>
+<li><b>₹5 lakh in a card year: BOB Eterna</b>20,000 bonus points, worth ₹5,000.</li>
+<li><b>₹2 lakh in a card year: ICICI Coral</b>2,000 bonus points, then 1,000 for each further ₹1 lakh, up to 10,000 a year.</li>
+</ul></div></section>
+
+<section class="band"><div class="in"><h2>What earns nothing, and what costs extra</h2><p class="mut">Extra charges are before GST. “Not listed” means I found no such charge in the documents I read.</p><div class="scroll" tabindex="0" aria-label="Exclusions and charges"><table id="chg"></table></div></div></section>
+
+<style>.src li{margin-bottom:6px}.src{columns:2;column-gap:40px;padding-left:20px}@media(max-width:700px){.src{columns:1}}</style>
+<section class="band caps"><div class="in"><h2>Check these before relying on them</h2>
+<ul style="max-width:75ch;padding-left:20px">
+<li><b>Point values I assumed:</b> ICICI Coral at ₹0.25 a point and Axis EDGE at ₹0.20. The pages I read don't state either. BOB and IDFC publish ₹0.25.</li>
+<li><b>Amazon Now and Flipkart Grocery on HSBC Live+:</b> your screenshot shows 10%. HSBC excludes Amazon and Flipkart shopping from 10% and doesn't mention their grocery services. Try one small order.</li>
+<li><b>BOB Eterna on food and grocery apps:</b> supermarket and fast-food codes earn nothing, so an app order can earn 3.75% or zero.</li>
+<li><b>HDFC Millennia forex:</b> 3.5% is HDFC's standard rate. The fee document did not show a separate Millennia figure clearly.</li>
+<li><b>Your own fees:</b> any card you were given free for life overrides the fee shown here.</li></ul>
+<h2 style="margin-top:32px;font-size:24px">Sources</h2><ul class="src" id="src"></ul></div></section></main>
+
+<script>{
+const K=[['ICICI Coral','Points'],['Amazon Pay ICICI','Amazon Pay balance'],['SBI Cashback','Cashback'],['HDFC Millennia','CashPoints, ₹1 each'],['Axis Neo','Points'],['BOB Eterna','Points'],['HSBC Live+','Cashback'],['IDFC FIRST Select','Points']];
+const C=n=>[n*.25,n+' pt/₹100'],N=[.1,'1 pt/₹200'],E=n=>[n*.75,n*3+' pt/₹100'],I=n=>[n*.125,n+'X, '+n+' pt/₹200'],z=[0,''],c=(n,s='')=>[n,s];
+const c2=C(2),c1=C(1),e5=E(5),e1=E(1),ez=[0,'may be 3.75%'];
+// order: Coral, Amazon Pay, SBI, Millennia, Neo, Eterna, HSBC, IDFC
+const R=[
+['Shopping','Amazon',[c2,c(5,'3% without Prime'),c(5),c(5),N,e5,c(1.5),I(3)],'With Prime, Amazon Pay ICICI pays 5% with no cap. Without Prime, use SBI Cashback or Millennia for 5% until their caps.',1],
+['Shopping','Flipkart',[c2,c(1),c(5),c(5),N,e5,c(1.5),I(3)],'SBI Cashback covers ₹40,000 a cycle at 5%; Millennia covers ₹20,000 a month across its ten 5% brands. HSBC excludes Flipkart from 10%.',2],
+['Shopping','Myntra',[c2,c(1),c(5),c(5),N,e5,c(1.5),I(3)],'SBI Cashback and Millennia both pay 5%. HSBC excludes Myntra from 10%.',2],
+['Shopping','Other online shopping',[c2,c(1,'2% via Amazon Pay'),c(5),c(1),N,e5,c(10),I(3)],'HSBC pays 10% where the store has a shopping code such as clothing, electronics or department store, up to ₹1,200 a month in total. Other codes earn 1.5%.'],
+['Shopping','Clothing, electronics and department stores',[c2,c(1),c(1),c(1),N,e1,c(10),I(3)],'HSBC counts these as shopping. Its ₹1,200 monthly cap is shared with dining, groceries and utilities.'],
+['Shopping','Jewellery',[c2,z,z,c(1),N,[.75,'3.75% online'],z,I(3)],'In a store, Millennia is highest at 1%. Buying online with BOB Eterna earns 3.75%. SBI and HSBC exclude jewellery, and Amazon Pay ICICI excludes gold and silver.'],
+['Shopping','Gift cards',[c2,c(2,'on Amazon'),z,c(1),z,e5,c(1.5),I(3)],'Eterna earns its online rate because gift cards are not on its exclusion list. SBI excludes the gift shop code, though vouchers sold under another code may earn 5%.'],
+['Groceries','BigBasket',[c2,c(1),c(5),c(1),N,ez,c(10),I(3)],'HSBC pays 10% on grocery codes until the ₹1,200 monthly cap. Then use SBI Cashback.'],
+['Groceries','Blinkit',[c2,c(1),c(5),c(1),[.1,'10% off once'],ez,c(10),I(3)],'Use Axis Neo for one order a month of ₹750 or more: 10% off up to ₹250. Axis lists a ₹25,000 spend in the previous 3 months beside this offer, and it may apply. Use HSBC for the rest.'],
+['Groceries','JioMart',[c2,c(1),c(5),c(1),N,ez,c(10),I(3)],'HSBC pays 10% on grocery codes until the ₹1,200 monthly cap. Then use SBI Cashback.'],
+['Groceries','Amazon Now',[c2,c(5,'3% without Prime'),c(5),c(5),N,ez,c(10,'check first'),I(3)],'The HSBC 10% comes from your screenshot; HSBC does not confirm it. The confirmed rate is 5% on Amazon Pay ICICI with Prime, SBI Cashback or Millennia.'],
+['Groceries','Flipkart Grocery',[c2,c(1),c(5),c(5),N,ez,c(10,'check first'),I(3)],'The HSBC 10% comes from your screenshot; HSBC does not confirm it. The confirmed rate is 5% on SBI Cashback or Millennia.'],
+['Groceries','Supermarket, in store',[c2,c(1),c(1),c(1),N,z,c(10),I(3)],'After HSBC reaches its cap, use Amazon Pay ICICI, which pays 1% with no cap. BOB Eterna earns nothing at supermarkets.',1],
+['Food','Swiggy food',[c2,c(1),c(5),c(5),N,ez,c(10),I(10)],'HSBC pays 10% on food delivery until the ₹1,200 monthly cap. Then SBI Cashback or Millennia at 5%.'],
+['Food','Zomato',[c2,c(1),c(5),c(5),[.1,'₹120 off twice'],ez,c(10),I(10)],'Use Axis Neo for the first two orders of ₹499 or more each month: ₹120 off beats 10% on anything under ₹1,200. Use HSBC for the rest.'],
+['Food','Restaurants',[c2,c(1),c(1),c(1),N,e5,c(10),I(10)],'After HSBC reaches its cap, use BOB Eterna. Fast-food outlets earn nothing on Eterna.'],
+['Travel','Uber',[c2,c(1),c(5),c(5),N,e5,c(1.5),I(3)],'SBI Cashback and Millennia both pay 5%.',2],
+['Travel','Ola and Rapido',[c2,c(1),c(5),c(1),N,e5,c(1.5),I(3)],'SBI Cashback pays 5% when you pay online. Millennia\'s 5% covers Uber only.'],
+['Travel','Flights',[c2,c(1),c(5),c(1),[.1,'7% off once'],[3.75,'more on SmartDeal'],c(1.5),I(10)],'Try Axis Neo on Cleartrip first for 7% off up to ₹2,000, once a month. Eterna adds 12 extra points per ₹100 (3%) when you book in BOBCARD SmartDeal.'],
+['Travel','Hotels',[c2,c(1),c(5),c(1),[.1,'18% off once'],[7.5,'30 pt/₹100 extra'],c(1.5),I(10)],'The Eterna rate needs a booking through BOBCARD SmartDeal, so compare its price. Booking elsewhere, SBI Cashback pays 5% online. Axis Neo gives 18% off up to ₹4,000 on Cleartrip, once a month.'],
+['Travel','Train tickets',[c2,c(1),z,c(1),N,z,c(1.5),I(1)],'HSBC excludes local transit but does not list passenger railways. SBI Cashback and BOB Eterna exclude trains.'],
+['Travel','Spending abroad (after forex fee)',[c(-3.63),c(-2.35),c(.87,'online; shops −3.13%'),c(-3.13),c(-4.03),c(1.39),c(-2.35),c(1.25,'no forex fee')],'These are reward minus forex markup and GST. Eterna is slightly ahead until 5,000 points a cycle, about ₹33,000 of spending. IDFC charges no markup and has no such cap, so it is simpler for a long trip.'],
+['Health','Medicines, online',[c2,c(1),c(5),c(1),N,e5,c(1.5),I(3)],'SBI Cashback pays 5% if the site is not coded as an excluded category.'],
+['Health','Pharmacy, in store',[c2,c(1),c(1),c(1),N,e1,c(1.5),I(3)],'HSBC lists medicine at 1.5%, with no cap.'],
+['Health','Hospital',[c2,c(1),c(1),c(1),N,z,z,I(3)],'Amazon Pay ICICI is the safest choice: 1% with no cap. HSBC and BOB Eterna exclude hospitals.',1],
+['Bills','Electricity, gas and water',[c1,c(2,'on Amazon only'),z,c(1),z,e1,c(10),I(1)],'After HSBC reaches its cap, pay on Amazon with Amazon Pay ICICI for 2%. Outside Amazon that card earns nothing on utilities.'],
+['Bills','Mobile, broadband and DTH',[c1,c(2,'on Amazon only'),z,c(1),[0,'5% off once'],e1,c(10),I(1)],'HSBC pays 10% on telecom codes. Axis Neo gives 5% off up to ₹150 on Paytm, once a month.'],
+['Bills','Insurance',[c1,c(1),z,c(1),z,z,z,I(1)],'Amazon Pay ICICI does not list insurance as excluded and has no cap. Millennia stops at ₹1,000 a month.',1],
+['Bills','School and college fees',[c2,z,z,c(1),z,z,z,I(3)],'Pay the school directly. Millennia earns nothing on fees paid through apps such as CRED, and apps add a 1% charge.'],
+['Bills','Rent',[z,z,z,z,z,z,z,I(3)],'Every card charges a rent fee, usually 1%, which is more than any reward.',9],
+['Bills','Government and tax',[c1,z,z,z,z,z,z,I(3)],'IDFC excludes these only from its 10X rate, so 3X should apply. Any payment gateway fee will cost more than you earn.'],
+['Other','Movies and events, online',[c2,c(1),c(5),[5,'BookMyShow'],[.1,'10% off BookMyShow'],e5,c(1.5),I(3)],'A buy-one-get-one offer is worth more than 5%. BOB Eterna, HSBC Live+ and IDFC Select all have one.',2],
+['Other','Other shops, offline',[c2,c(1),c(1),c(1),N,e1,c(1.5),I(3)],'HSBC pays 1.5% on most other spending, with no cap.'],
+['Other','Fuel',[z,z,z,z,z,z,z,z],'No card here earns on fuel. IDFC Select has the largest surcharge waiver: up to ₹300 a cycle on ₹200 to ₹5,000 fills.',9],
+['Other','Wallet loads',[z,c(1),z,z,z,z,z,I(3)],'Keep each load under ₹5,000. ICICI charges 1% from ₹5,000, which cancels the reward.']];
+const $=i=>document.getElementById(i),pc=v=>(v<0?'−':'')+Math.abs(+v.toFixed(v%1&&Math.abs(v)<1?3:2))+'%';
+const net=r=>r[1].startsWith('Spending'),lab=(r,x)=>(net(r)&&x[0]>0?'+':'')+pc(x[0]);
+const best=r=>r[4]===9?-1:Math.max(...r[2].map(x=>x[0]));
+let grp='All',hide=new Set,open=new Set;
+try{hide=new Set(JSON.parse(localStorage.cardsHidden||'[]'))}catch{}
+if(hide.size>=K.length)hide.clear();
+function pick(){const r=R[$('cat').value],m=best(r);let h;
+ if(m<0)h='<div class="ans"><b>No card wins here</b></div><p class="why">'+r[3]+'</p>';
+ else{let w=r[2].map((x,i)=>i).filter(i=>r[2][i][0]===m);const p=r[4];if(p<9&&w.includes(p))w=[p,...w.filter(i=>i!==p)];
+  const rest=r[2].map((x,i)=>i).filter(i=>i!==w[0]).sort((a,b)=>r[2][b][0]-r[2][a][0]);let n=rest[0];if(r[4]!=null&&rest.includes(r[4])&&r[2][r[4]][0]===r[2][n][0])n=r[4];
+  h=`<div class="ans"><b>${K[w[0]][0]}</b><span>${lab(r,r[2][w[0]])}</span></div><p class="why">${r[3]}</p><p class="why">Next best: ${K[n][0]} at ${lab(r,r[2][n])}.</p>`}
+ $('ans').innerHTML=h}
+function shade(v,m){return v<=0?'':`background:color-mix(in srgb,var(--hit) ${Math.round(6+Math.min(v,10)*2.6)}%,var(--bg))`}
+function draw(){const q=$('q').value.trim().toLowerCase(),vis=K.map((k,i)=>i).filter(i=>!hide.has(i));let g='',h='<thead><tr><th scope="col">Spend</th>'+vis.map(i=>`<th scope="col">${K[i][0]}<small>${K[i][1]}</small></th>`).join('')+'</tr></thead><tbody>';let n=0;
+ R.forEach((r,ri)=>{if(grp!=='All'&&r[0]!==grp||q&&!(r[0]+' '+r[1]).toLowerCase().includes(q))return;n++;
+  if(r[0]!==g){g=r[0];h+=`<tr class="g"><th scope="rowgroup">${g}</th>${vis.length?`<td colspan="${vis.length}"></td>`:''}</tr>`}
+  const m=r[4]===9?1e9:Math.max(...vis.map(i=>r[2][i][0])),o=open.has(ri);
+  h+=`<tr><th scope="row"><button class="row" data-r="${ri}" aria-expanded="${o}">${r[1]}</button></th>`+vis.map(i=>{const x=r[2][i],t=x[0]===m&&m>0;return `<td class="${t?'top':x[0]<=0?'zero':''}" style="${t?'':shade(x[0])}"><b>${lab(r,x)}</b>${x[1]?`<small>${x[1]}</small>`:''}</td>`}).join('')+'</tr>';
+  if(o)h+=`<tr class="note"><td colspan="${vis.length+1}"><p>${r[3]}</p></td></tr>`});
+ $('rates').innerHTML=h+(n?'':`<tr><td colspan="${vis.length+1}">No category matches. Clear the search to see all of them.</td></tr>`)+'</tbody>';
+ for(const t of['fees','chg'])plain(t,vis)}
+const T={fees:[
+['Annual fee','₹500','Free','₹999','₹1,000','₹250, or free for life through some channels','₹2,499 (first year free from Sep 2026)','₹999','Free for life'],
+['Fee waived if you spend, per year','₹1.5 lakh','No fee','₹2 lakh','₹1 lakh','Not listed','₹2.5 lakh','More than ₹2 lakh','No fee'],
+['Domestic airport lounge','1 a quarter','None listed','None listed','1 a quarter, instead of the ₹1,000 voucher','None listed','Unlimited','2 a year, one per 6 months','1 a quarter'],
+['Spend needed for lounge','₹75,000 in the previous quarter','–','–','₹1 lakh in a calendar quarter','–','₹75,000 in the previous calendar quarter','None','₹20,000 in the previous month'],
+['Other lounges','4 railway visits a year','–','–','–','–','–','1 international visit a year','4 railway visits a quarter, same spend rule'],
+['Forex markup','3.5%','1.99%','3.5%','3.5%','3.5%','2%','1.99%','0%'],
+['Rewards on foreign spend','2 pt/₹100','None','5% online, 1% in shops','1%, up to ₹1,000 a cycle','1 pt/₹200','15 pt/₹100','None since 26 Jul 2026','10X'],
+['Works on UPI','RuPay version only','Not found; terms mention other networks','RuPay version only; the card guide describes Visa','RuPay version only','RuPay version only','RuPay version only; earns 3 pt/₹100, not 5X','No, it is a Visa card','Yes, with a ₹199 a year UPI add-on; up to 3X']],
+chg:[
+['Earns nothing on','Rent, fuel, wallets, cash','Fuel, rent, tax, gold and silver, education, foreign spend, EMI, utilities outside Amazon','Utilities, insurance, fuel, rent, wallets, education, jewellery, trains, government, tolls, gaming, gift shops, EMI','Fuel, rent, government, wallets, EMI, gaming, education through apps','Utilities, education, insurance, government, wallets, rent, fuel, gift cards, tolls','Supermarkets, fast food, insurance, education, hospitals, rent, wallets, government, trains, tolls, salons, fuel','Fuel, wallets, rent, education, government, insurance, jewellery, hospitals, tolls, local transit, foreign spend','Fuel, EMI, cash'],
+['Rent','1%','1%','₹199 each','1%, max ₹3,000','1%','1%','1%','1%, min ₹249'],
+['Utility bills','1% on a payment above ₹50,000','1% on a payment above ₹50,000','1% if the cycle total passes ₹50,000','1% on a payment above ₹50,000, max ₹3,000','1% if the cycle total reaches ₹25,000','1% on a payment of ₹50,000 or more, max ₹3,000','Not listed','1% if the cycle total passes ₹20,000'],
+['School fees through apps','1%','1%','1%','1%, max ₹3,000','1%','1%, max ₹5,000','Not listed','1%, min ₹249'],
+['Wallet loads','1% from ₹5,000','1% from ₹5,000','1% on each load above ₹1,000','1% if the month passes ₹10,000','1% if the cycle reaches ₹10,000','1% on every load','Not listed','Not listed'],
+['Large fuel payments','1% above ₹10,000','1% above ₹10,000','Not listed','1% above ₹15,000','1% if the cycle reaches ₹50,000','1% from ₹10,000','Not listed','1% if the cycle passes ₹30,000'],
+['Fuel surcharge waiver','1% on ₹400–4,000 at HPCL','1% on all fuel','1% on ₹500–3,000, max ₹100 a cycle','1% on ₹400–5,000, max ₹250 a cycle','None listed','1% on ₹400–5,000, max ₹250 a cycle','None; ₹250 cashback on contactless fuel if you spend ₹10,000 a quarter','1% on ₹200–5,000, max ₹300 a cycle'],
+['Redeeming rewards','₹99 fee','Automatic, free','Automatic, free','₹50 fee for statement credit; min 500, max 3,000 points a month','Fee applies','Free; min 1,000 points','Automatic, within 45 days','₹99 fee'],
+['Rewards expire','Not checked','No, says ICICI','Credited each cycle','2 years','Not checked','Never','Credited to the bill','24 months']]};
+function plain(t,vis){$(t).innerHTML='<thead><tr><th scope="col"></th>'+vis.map(i=>`<th scope="col">${K[i][0]}</th>`).join('')+'</tr></thead><tbody>'+T[t].map(r=>`<tr><th scope="row">${r[0]}</th>${vis.map(i=>`<td>${r[i+1]}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+const G=['All',...new Set(R.map(r=>r[0]))];
+function chips(){$('groups').innerHTML=G.map(g=>`<button class="chip" data-g="${g}" aria-pressed="${g===grp}">${g}</button>`).join('');$('cards').innerHTML=K.map((k,i)=>`<button class="chip" data-c="${i}" aria-pressed="${!hide.has(i)}">${k[0]}</button>`).join('')}
+$('cat').innerHTML=G.slice(1).map(g=>`<optgroup label="${g}">`+R.map((r,i)=>r[0]===g?`<option value="${i}">${r[1]}</option>`:'').join('')+'</optgroup>').join('');
+$('cat').value=R.findIndex(r=>r[1]==='Zomato');
+$('capbars').innerHTML=[['HSBC Live+',12000,'₹12,000 a month at 10%, earning ₹1,200. Shared by dining, food delivery, groceries, shopping and utilities.'],['HDFC Millennia',20000,'₹20,000 a month at 5%, earning ₹1,000. A separate ₹1,000 limit covers 1% spending.'],['BOB Eterna',33333,'About ₹33,000 a cycle at 15 points per ₹100. That is 5,000 points, worth ₹1,250.'],['SBI Cashback',40000,'₹40,000 a cycle online at 5%, earning ₹2,000. A separate ₹2,000 limit covers offline spending at 1%.']].map(x=>`<div class="cap"><b>${x[0]}</b><div class="bar" style="width:${x[1]/400}%"></div><div>${x[2]}</div></div>`).join('');
+$('src').innerHTML=[['ICICI Coral page','https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card'],['ICICI card terms and charges','https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf'],['Amazon Pay ICICI page','https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card'],['Amazon Pay ICICI terms, Oct 2026','https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/tc-for-amazon-pay-credit-card.pdf'],['SBI Cashback page','https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html'],['SBI Cashback terms','https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/cashback-tnc-ekit.pdf'],['SBI Card key fact statement','https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf'],['HDFC Millennia page','https://www.hdfc.bank.in/credit-cards/millennia-credit-card'],['HDFC Millennia terms, Jul 2026','https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf'],['HDFC card terms and charges, Dec 2026','https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf'],['Axis Neo page','https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card'],['Axis Neo reward exclusions','https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/neo-edge-rewards-mcc-exclusions.pdf'],['BOB Eterna page','https://www.bobcard.co.in/credit-card-types/eterna'],['BOBCARD rewards and lounge terms, Nov 2026','https://media.bobcard.co.in/media/0h5cim12/features-and-rewards-important-terms-conditions-16112026.pdf'],['BOBCARD terms and charges','https://media.bobcard.co.in/media/4wnez0dz/bobcard-consolidated-mitc.pdf'],['HSBC Live+ page','https://www.hsbc.bank.in/credit-cards/products/live-plus/'],['HSBC Live+ service guide','https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/live-plus-credit-card-services-guide.pdf'],['IDFC FIRST Select page','https://www.idfcfirst.bank.in/credit-card/select'],['IDFC FIRST card terms and charges','https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf']].map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+$('cat').addEventListener('change',pick);$('q').addEventListener('input',draw);
+$('groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){grp=b.dataset.g;chips();draw();$('groups').querySelector(`[data-g="${grp}"]`).focus()}});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;hide.has(i)?hide.delete(i):hide.size<K.length-1&&hide.add(i);try{localStorage.cardsHidden=JSON.stringify([...hide])}catch{}chips();draw();$('cards').querySelector(`[data-c="${i}"]`).focus()});
+$('rates').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r;open.has(i)?open.delete(i):open.add(i);draw();$('rates').querySelector(`[data-r="${i}"]`).focus()});
+chips();draw();pick();
+}</script></body></html>
